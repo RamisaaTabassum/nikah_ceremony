@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Ramisa's Nikah</title>
+<meta name="description" content="Animated wedding invitation for a Nikah ceremony with a white swan theme. An ivory theatre curtain opens on a moonlit lake stage, the groom walks in from the left and the bride from the right and they stop together in the centre, then the ceremony programme appears below. Also known as a digital wedding card or shaadi invite.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: one full-height moonlit lake stage (curtain, lake, swans, couple walking to centre), then a pale programme sheet below. Single committed look, so no dark-mode variant. */
+:root{
+  --night:#0d142b; --dusk:#1c2957; --horizon:#7f93c2;
+  --lake-top:#5f74a8; --lake-mid:#2d3f78; --lake-deep:#172150;
+  --floor-top:#aebbd8; --floor-bot:#7686ae;
+  --silk:#ece7df; --silk-shade:#c9c1b3; --silk-light:#f8f5ef;
+  --swan:#fbfcff; --champagne:#cdb683;
+  --pearl:#f3f5fa; --ink:#19203d; --ink-soft:#4b5579; --line:#d6dcea;
+  --font-display:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;
+  --font-body:'Jost','Helvetica Neue',Arial,sans-serif;
+  --font-arabic:'Amiri','Traditional Arabic',serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pearl);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+
+/* ---------- Stage ---------- */
+.stage{
+  position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(180deg,var(--night) 0%,var(--dusk) 40%,#51669c 64%,var(--horizon) 76%);
+}
+.stars{position:absolute;inset:0 0 45% 0;z-index:1}
+.stars i{position:absolute;border-radius:50%;background:#fff;opacity:.2;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.95}}
+.water{position:absolute;z-index:1;left:0;right:0;bottom:17%;height:30%;
+  background:linear-gradient(180deg,var(--lake-top) 0%,var(--lake-mid) 35%,var(--lake-deep) 100%);overflow:hidden}
+.water::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,0) 0 9px,rgba(255,255,255,.07) 9px 10px);
+  background-size:100% 20px;animation:shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:0 20px}}
+.floor{position:absolute;z-index:2;left:0;right:0;bottom:0;height:17%;
+  background:linear-gradient(180deg,var(--floor-top) 0%,var(--floor-bot) 100%);
+  border-top:1px solid rgba(255,255,255,.55);box-shadow:0 -10px 30px rgba(190,205,240,.25)}
+.mist{position:absolute;z-index:2;left:-10%;right:-10%;bottom:30%;height:22%;filter:blur(6px);
+  background:radial-gradient(ellipse at 20% 60%,rgba(214,224,250,.3),transparent 55%),radial-gradient(ellipse at 75% 50%,rgba(214,224,250,.22),transparent 55%);
+  animation:mist 22s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translateX(5%)}}
+.lake-swan{display:none;position:absolute;z-index:2;width:clamp(110px,12vw,170px);bottom:24%}
+.lake-swan svg{display:block;width:100%;height:auto}
+.lake-swan.a{left:10%;animation:drift 16s ease-in-out infinite alternate}
+.lake-swan.b{right:10%;animation:drift 19s ease-in-out infinite alternate-reverse}
+.lake-swan.b svg{transform:scaleX(-1)}
+@keyframes drift{to{transform:translateX(26px)}}
+@media (min-width:760px){.lake-swan{display:block}}
+.halo{position:absolute;z-index:3;left:50%;bottom:4%;width:min(110vw,760px);height:60%;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(ellipse at 50% 60%,rgba(226,234,255,.42),rgba(226,234,255,0) 62%)}
+.stage:not(.go) .halo{opacity:0}
+.go .halo{animation:glow 2.6s ease 6.2s both}
+@keyframes glow{from{opacity:0}to{opacity:1}}
+
+/* ---------- Title block ---------- */
+.titleblock{
+  position:relative;z-index:5;text-align:center;color:#f3f6ff;
+  padding-top:calc(env(safe-area-inset-top,0px) + 100px);
+  padding-left:max(16px,env(safe-area-inset-left,0px),12vw);padding-right:max(16px,env(safe-area-inset-right,0px),12vw);
+  text-shadow:0 2px 18px rgba(8,12,34,.55);
+}
+.stage:not(.go) .titleblock{opacity:0}
+.go .titleblock{animation:rise 1.8s ease 7s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bismillah{margin:0;font-family:var(--font-arabic);font-size:clamp(1.3rem,3.4vw,1.9rem);line-height:1.5;color:var(--champagne)}
+.kicker{margin:.1rem auto .5rem;max-width:26em;font-size:.95rem;font-weight:400;letter-spacing:.03em;color:#c7d2ee}
+.invite{margin:.8rem auto 0;max-width:28em;font-size:.95rem;color:#dbe3f8}
+.maplink{display:inline-block;margin-top:.4rem;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-decoration-color:var(--champagne);text-underline-offset:4px}
+.names{margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:clamp(8px,2vw,28px);row-gap:2px;
+  font-family:var(--font-display);font-style:italic;font-weight:400;font-size:clamp(1.9rem,5vw,3.6rem);line-height:1.12;text-wrap:balance}
+.emblem{position:relative;display:flex;margin-top:14px}
+.emblem svg.sw{display:block;width:clamp(64px,8vw,96px);height:auto}
+.emblem .swR{transform:scaleX(-1);margin-left:-2px}
+.emblem .heart{position:absolute;left:50%;top:-12px;width:15px;transform:translateX(-50%)}
+.go .emblem .swL{animation:glideL 2.4s ease-out 7.2s both}
+.go .emblem .swR{animation:glideR 2.4s ease-out 7.2s both}
+@keyframes glideL{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes glideR{from{transform:scaleX(-1) translateX(-30px);opacity:0}to{transform:scaleX(-1);opacity:1}}
+
+/* ---------- Couple ---------- */
+.couple{
+  --fh:clamp(180px,min(40svh,72vw),440px);
+  position:relative;z-index:4;display:flex;justify-content:center;align-items:flex-end;
+  padding-bottom:clamp(46px,7svh,68px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.figure svg{display:block;height:var(--fh);width:auto}
+.groom svg{aspect-ratio:130/300}
+.bride svg{aspect-ratio:170/300;margin-left:-2%}
+.stage:not(.go) .groom{transform:translateX(-85vw)}
+.stage:not(.go) .bride{transform:translateX(85vw)}
+.go .groom{animation:walkL 5.2s cubic-bezier(.25,.6,.35,1) 1.8s both}
+.go .bride{animation:walkR 5.2s cubic-bezier(.25,.6,.35,1) 1.8s both}
+@keyframes walkL{from{transform:translateX(-85vw)}to{transform:none}}
+@keyframes walkR{from{transform:translateX(85vw)}to{transform:none}}
+.go .bob{animation:bob 1.3s ease-in-out 1.8s 4}
+@keyframes bob{
+  0%,100%{transform:translateY(0) rotate(0)}
+  25%{transform:translateY(-6px) rotate(-.8deg)}
+  50%{transform:translateY(0) rotate(0)}
+  75%{transform:translateY(-6px) rotate(.8deg)}
+}
+
+/* ---------- Petals ---------- */
+.petals{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-6%;width:11px;height:14px;background:linear-gradient(135deg,#fff,#f1d9dc);border-radius:80% 0 80% 0;opacity:.85;animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translate(0,-8svh) rotate(0)}
+  50%{transform:translate(34px,52svh) rotate(200deg)}
+  100%{transform:translate(-22px,112svh) rotate(380deg)}
+}
+
+/* ---------- Flowers ---------- */
+.flora{position:absolute;z-index:3;pointer-events:none;aspect-ratio:1}
+.flora svg,.sflora svg{display:block;width:100%;height:100%}
+.flora.tr{top:calc(env(safe-area-inset-top,0px) + 46px);right:0;width:clamp(112px,26vw,340px);transform-origin:100% 0}
+.flora.tl{top:calc(env(safe-area-inset-top,0px) + 46px);left:0;width:clamp(92px,20vw,280px);transform-origin:0 0}
+.flora.tl svg{transform:scaleX(-1)}
+.flora.bl{left:0;bottom:4%;width:clamp(100px,20vw,260px);transform-origin:0 100%}
+.flora.bl svg{transform:scale(-1,-1)}
+.flora.br{right:0;bottom:4%;width:clamp(100px,20vw,260px);transform-origin:100% 100%}
+.flora.br svg{transform:scaleY(-1)}
+.stage:not(.go) .flora{opacity:0}
+.go .flora{animation:bloom 2.6s cubic-bezier(.2,.7,.2,1) 2.4s both}
+@keyframes bloom{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
+.sflora{position:absolute;pointer-events:none;aspect-ratio:1;width:clamp(110px,22vw,260px)}
+.sflora.tr{top:0;right:0}
+.sflora.bl{bottom:0;left:0;display:none}
+.sflora.bl svg{transform:scale(-1,-1)}
+.sflora.br{bottom:0;right:0;display:none}
+.sflora.br svg{transform:scaleY(-1)}
+@media (min-width:760px){.sflora.bl,.sflora.br{display:block}}
+
+/* ---------- Curtain ---------- */
+.curtain{
+  position:absolute;top:0;bottom:0;width:50.4%;z-index:20;
+  transition:transform 1.6s cubic-bezier(.5,0,.2,1);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,0) 55%,rgba(70,60,50,.2) 100%),
+    repeating-linear-gradient(90deg,#d9d2c6 0,var(--silk-light) 5%,#e6e0d4 9%,var(--silk-shade) 13%,#e9e4d9 17%);
+}
+.curtain.l{left:0;transform-origin:left center;box-shadow:10px 0 28px rgba(0,0,0,.28)}
+.curtain.r{right:0;transform-origin:right center;box-shadow:-10px 0 28px rgba(0,0,0,.28)}
+.go .curtain{transition-duration:3s;transform:scaleX(.12)}
+.valance{
+  position:absolute;top:0;left:0;right:0;z-index:22;height:calc(env(safe-area-inset-top,0px) + 60px);
+  background:repeating-linear-gradient(90deg,#d9d2c6 0,var(--silk-light) 4%,#e6e0d4 8%,var(--silk-shade) 12%,#e9e4d9 16%);
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+.valance::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;
+  background:radial-gradient(circle 28px at 50% 0,var(--silk-light) 96%,transparent 100%) 0 0/56px 28px repeat-x;
+  filter:drop-shadow(0 4px 4px rgba(0,0,0,.22))}
+.valance::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--champagne);opacity:.8;z-index:1}
+.cover{
+  position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;text-align:center;
+  color:var(--ink);cursor:pointer;transition:opacity .6s ease;padding:0 16px;
+  padding-top:calc(env(safe-area-inset-top,0px) + 70px);
+}
+.go .cover{opacity:0;pointer-events:none}
+.cover .small{margin:0;font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+.cover .big{margin:0;font-family:var(--font-display);font-style:italic;font-size:clamp(2rem,6.4vw,3.8rem);line-height:1.12;text-wrap:balance;max-width:14em}
+.open-btn{margin-top:.8rem;padding:.8rem 1.7rem;min-height:44px;border:1px solid var(--ink);border-radius:999px;font-size:.78rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.55);transition:background .2s,color .2s}
+.open-btn:hover{background:var(--ink);color:#fff}
+
+/* ---------- Stage controls ---------- */
+.stagebar{
+  position:absolute;z-index:6;left:0;right:0;bottom:max(6px,env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.stage:not(.go) .stagebar{opacity:0}
+.go .stagebar{animation:rise 1.2s ease 9.2s both}
+.stagebar a,.stagebar button{min-height:40px;display:inline-flex;align-items:center;padding:0 4px;color:#fff;text-decoration:none;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 8px rgba(8,12,34,.6)}
+.stagebar a:hover,.stagebar button:hover{color:var(--champagne)}
+
+/* ---------- Programme sheet ---------- */
+.sheet{position:relative;overflow:hidden;background:var(--pearl);border-top:3px solid var(--champagne)}
+@media (min-width:900px){.titleblock{padding-left:max(16px,env(safe-area-inset-left,0px),20vw);padding-right:max(16px,env(safe-area-inset-right,0px),20vw)}}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding-block:72px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{margin:0;font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+.sheet h2{margin:.3rem 0 0;font-family:var(--font-display);font-style:italic;font-weight:400;font-size:clamp(2.6rem,8vw,4rem);line-height:1.08}
+.verse{margin:2rem 0 0;padding:0}
+.verse p{margin:0;font-family:var(--font-display);font-style:italic;font-size:clamp(1.25rem,3.2vw,1.6rem);line-height:1.5;max-width:30em;text-wrap:pretty}
+.verse cite{display:block;margin-top:.7rem;font-style:normal;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 28px;margin:3rem 0 0}
+.facts div{border-top:1px solid var(--champagne);padding:14px 0 18px;min-width:0}
+.facts dt{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+.facts dd{margin:.3rem 0 0;font-family:var(--font-display);font-size:1.35rem;line-height:1.3}
+.order{list-style:none;margin:1rem 0 0;padding:0;counter-reset:act}
+.order li{counter-increment:act;display:grid;grid-template-columns:3.4rem 1fr;align-items:baseline;gap:0 4px;padding:16px 0;border-bottom:1px solid var(--line)}
+.order li::before{content:counter(act,upper-roman);font-family:var(--font-display);font-style:italic;font-size:1.7rem;color:var(--champagne);line-height:1}
+.order b{display:block;font-family:var(--font-display);font-weight:600;font-size:1.25rem}
+.order span{display:block;color:var(--ink-soft);font-size:.95rem}
+.h3{margin-top:3rem}
+.closing{margin:3.5rem 0 0;text-align:center;color:var(--ink-soft)}
+.closing .sw{display:inline-block;width:88px;height:auto;margin-bottom:.4rem}
+.closing p{margin:0 auto;max-width:26em;font-family:var(--font-display);font-style:italic;font-size:1.3rem;color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="swan" viewBox="0 0 160 110">
+    <ellipse cx="70" cy="98" rx="62" ry="5" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+    <path d="M112 68 C126 56 130 42 124 30 C120 22 124 14 134 16" fill="none" stroke="#b9c4de" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 64 C26 62 40 54 64 56 C90 58 108 60 118 70 C124 80 108 94 70 94 C36 94 16 84 10 64Z" fill="#fbfcff" stroke="#b9c4de" stroke-width="2"/>
+    <path d="M112 68 C126 56 130 42 124 30 C120 22 124 14 134 16" fill="none" stroke="#fbfcff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38 76 C58 62 88 64 106 76 C90 80 60 86 38 76Z" fill="#e3e9f6"/>
+    <path d="M46 80 C62 72 84 72 98 79" fill="none" stroke="#c4cee4" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="136" cy="16" r="6.5" fill="#fbfcff" stroke="#b9c4de" stroke-width="1.5"/>
+    <path d="M141.5 14.5 L154 19 L141.5 21.5Z" fill="#e8a24a"/>
+    <circle cx="139" cy="14" r="1.3" fill="#19203d"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 24 22">
+    <path d="M12 21 C4 14 1 10 1 6.5 C1 3.5 3.4 1.5 6 1.5 C8.5 1.5 10.6 3 12 5.2 C13.4 3 15.5 1.5 18 1.5 C20.6 1.5 23 3.5 23 6.5 C23 10 20 14 12 21Z" fill="#cdb683"/>
+  </symbol>
+  <symbol id="rose" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="47" fill="var(--r0,#ead6bf)"/>
+    <path d="M50 6 C78 8 95 31 91 58 C87 83 62 95 40 91 C15 87 5 62 11 37 C17 17 34 6 50 6Z" fill="var(--r1,#f3e6d7)" stroke="var(--rs,#d3b99b)" stroke-width="1.2"/>
+    <path d="M50 17 C72 19 85 38 81 58 C77 77 58 85 41 81 C23 77 17 58 21 41 C25 27 38 17 50 17Z" fill="var(--r2,#f8eee1)" stroke="var(--rs,#d3b99b)" stroke-width="1.2"/>
+    <path d="M50 28 C66 30 73 44 70 56 C67 69 54 73 44 70 C31 67 29 52 33 44 C37 35 44 28 50 28Z" fill="var(--r3,#fbf4ea)" stroke="var(--rs,#d3b99b)" stroke-width="1.2"/>
+    <path d="M50 38 C60 39 63 48 60 54 C57 61 48 62 43 58 C39 53 41 44 45 41 C47 39 49 38 50 38Z" fill="var(--r4,#fffaf3)" stroke="var(--rs,#d3b99b)" stroke-width="1.2"/>
+    <g fill="none" stroke="var(--rs,#d3b99b)" stroke-width="1.6" stroke-linecap="round">
+      <path d="M46 47 C51 44 57 48 53 53"/>
+      <path d="M24 40 C28 27 42 21 56 24" opacity=".7"/>
+      <path d="M76 62 C72 74 60 80 48 78" opacity=".7"/>
+      <path d="M14 58 C20 82 44 93 68 88" stroke-width="2.2" opacity=".55"/>
+    </g>
+  </symbol>
+  <symbol id="jas" viewBox="0 0 60 60">
+    <g fill="#ffffff" stroke="#dde5e6" stroke-width="1">
+      <ellipse cx="30" cy="14" rx="8.5" ry="13"/>
+      <ellipse cx="30" cy="14" rx="8.5" ry="13" transform="rotate(72 30 30)"/>
+      <ellipse cx="30" cy="14" rx="8.5" ry="13" transform="rotate(144 30 30)"/>
+      <ellipse cx="30" cy="14" rx="8.5" ry="13" transform="rotate(216 30 30)"/>
+      <ellipse cx="30" cy="14" rx="8.5" ry="13" transform="rotate(288 30 30)"/>
+    </g>
+    <circle cx="30" cy="30" r="6" fill="#f2cf7d"/>
+    <g fill="#e49a3a"><circle cx="30" cy="26" r="1.6"/><circle cx="34" cy="31" r="1.6"/><circle cx="26" cy="31" r="1.6"/></g>
+  </symbol>
+  <symbol id="leaf" viewBox="0 0 40 80">
+    <path d="M20 2 C37 22 37 56 20 78 C3 56 3 22 20 2Z" fill="var(--leaf,#6f9a74)"/>
+    <path d="M20 10 L20 74" stroke="rgba(255,255,255,.35)" stroke-width="1.2" fill="none"/>
+    <path d="M20 30 L30 22 M20 44 L31 34 M20 58 L30 49 M20 30 L10 22 M20 44 L9 34 M20 58 L10 49" stroke="rgba(255,255,255,.22)" stroke-width="1" fill="none"/>
+  </symbol>
+</svg>
+
+<main>
+<section class="stage" id="stage" aria-label="Nikah invitation">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="water" aria-hidden="true"></div>
+  <div class="mist" aria-hidden="true"></div>
+  <div class="lake-swan a" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="#swan"/></svg></div>
+  <div class="lake-swan b" aria-hidden="true"><svg viewBox="0 0 160 110"><use href="#swan"/></svg></div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="halo" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="flora tl" data-flora aria-hidden="true"></div>
+  <div class="flora tr" data-flora aria-hidden="true"></div>
+  <div class="flora bl" data-flora aria-hidden="true"></div>
+  <div class="flora br" data-flora aria-hidden="true"></div>
+
+  <header class="titleblock">
+    <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p class="kicker">With the blessings of Allah Almighty, together with their families</p>
+    <h1 class="names">
+      <span>Ridwanul Islam Ayat</span>
+      <span class="emblem" aria-hidden="true">
+        <svg class="sw swL" viewBox="0 0 160 110"><use href="#swan"/></svg>
+        <svg class="heart" viewBox="0 0 24 22"><use href="#heart"/></svg>
+        <svg class="sw swR" viewBox="0 0 160 110"><use href="#swan"/></svg>
+      </span>
+      <span>Ramisa Tabassum</span>
+    </h1>
+    <p class="invite">cordially invite you to join them for their Nikah ceremony.</p>
+  </header>
+
+  <div class="couple">
+    <div class="figure groom"><div class="bob">
+      <svg viewBox="0 0 130 300" role="img" aria-label="The groom in an ivory sherwani">
+        <defs>
+          <linearGradient id="gSher" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#d9d2c4"/><stop offset=".5" stop-color="#f7f2e8"/><stop offset="1" stop-color="#cfc7b8"/></linearGradient>
+        </defs>
+        <ellipse cx="65" cy="292" rx="46" ry="6" fill="#0b1230" opacity=".35"/>
+        <path d="M42 214 L40 284 L58 284 L62 214Z" fill="#ddd5c6"/>
+        <path d="M68 214 L72 284 L90 284 L88 214Z" fill="#ddd5c6"/>
+        <rect x="34" y="282" width="26" height="9" rx="4" fill="#1b2038"/>
+        <rect x="70" y="282" width="26" height="9" rx="4" fill="#1b2038"/>
+        <rect x="57" y="62" width="16" height="22" rx="6" fill="#c3946f"/>
+        <path d="M30 84 Q65 70 100 84 L106 170 L110 232 L20 232 L24 170 Z" fill="url(#gSher)" stroke="#bdb4a2" stroke-width="1.2"/>
+        <path d="M52 78 L65 96 L78 78 Q65 72 52 78Z" fill="#e7ddc8" stroke="#bdb4a2" stroke-width="1"/>
+        <line x1="65" y1="96" x2="65" y2="232" stroke="#bdb4a2" stroke-width="1"/>
+        <g fill="#cdb683"><circle cx="65" cy="106" r="2.3"/><circle cx="65" cy="128" r="2.3"/><circle cx="65" cy="150" r="2.3"/><circle cx="65" cy="172" r="2.3"/><circle cx="65" cy="194" r="2.3"/></g>
+        <ellipse cx="65" cy="42" rx="18" ry="22" fill="#cc9d7c"/>
+        <path d="M46 40 C44 14 86 14 84 40 C80 28 72 24 65 24 C56 24 49 30 46 40Z" fill="#241a22"/>
+        <path d="M30 86 L16 160 L18 214 L30 214 L36 160 L40 100Z" fill="#ebe5d8" stroke="#bdb4a2" stroke-width="1"/>
+        <path d="M100 86 L114 160 L112 214 L100 214 L94 160 L90 100Z" fill="#ebe5d8" stroke="#bdb4a2" stroke-width="1"/>
+        <circle cx="24" cy="221" r="7" fill="#c99b7b"/>
+        <circle cx="106" cy="221" r="7" fill="#c99b7b"/>
+        <path d="M34 84 L47 80 L96 204 L83 210Z" fill="#cdb683" opacity=".92"/>
+      </svg>
+    </div></div>
+
+    <div class="figure bride"><div class="bob">
+      <svg viewBox="0 0 170 300" role="img" aria-label="The bride in a white gown and veil">
+        <defs>
+          <linearGradient id="gGown" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#dfe5f3"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#d8dfef"/></linearGradient>
+          <linearGradient id="gVeil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity=".15"/></linearGradient>
+        </defs>
+        <ellipse cx="85" cy="292" rx="72" ry="7" fill="#0b1230" opacity=".35"/>
+        <path d="M85 14 C40 20 30 90 24 200 C20 250 14 280 10 292 L160 292 C156 250 150 250 146 200 C140 90 130 20 85 14Z" fill="url(#gVeil)" opacity=".6"/>
+        <path d="M60 112 C70 108 100 108 110 112 L104 150 C135 200 158 260 164 292 L6 292 C12 260 35 200 66 150Z" fill="url(#gGown)" stroke="#d3daea" stroke-width="1"/>
+        <g fill="none" stroke="#d5dcec" stroke-width="1.2" stroke-linecap="round">
+          <path d="M85 152 C84 210 82 250 78 290"/><path d="M72 152 C62 210 50 250 36 290"/><path d="M98 152 C108 210 120 250 134 290"/>
+        </g>
+        <rect x="64" y="146" width="42" height="5" rx="2.5" fill="#cdb683"/>
+        <rect x="77" y="64" width="16" height="22" rx="6" fill="#d4a58a"/>
+        <path d="M62 114 C50 140 52 170 70 196 L78 190 C64 168 66 142 74 124Z" fill="#f6f8fc" stroke="#d3daea"/>
+        <path d="M108 114 C120 140 118 170 100 196 L92 190 C106 168 104 142 96 124Z" fill="#f6f8fc" stroke="#d3daea"/>
+        <ellipse cx="85" cy="48" rx="16" ry="20" fill="#d4a58a"/>
+        <path d="M64 52 C60 18 110 18 106 52 C100 36 92 31 85 31 C78 31 70 36 64 52Z" fill="#f2f5fb" stroke="#d3daea"/>
+        <path d="M72 27 L78 19 L85 26 L92 19 L98 27" fill="none" stroke="#cdb683" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M85 14 C52 20 56 70 60 114 L110 114 C114 70 118 20 85 14Z" fill="#ffffff" opacity=".38"/>
+        <circle cx="74" cy="197" r="6" fill="#d4a58a"/>
+        <circle cx="96" cy="197" r="6" fill="#d4a58a"/>
+        <ellipse cx="85" cy="214" rx="14" ry="6" fill="#8aa58a"/>
+        <g>
+          <circle cx="78" cy="204" r="8.5" fill="#ffffff" stroke="#e3e8f3"/>
+          <circle cx="92" cy="204" r="8.5" fill="#f3d9d6"/>
+          <circle cx="85" cy="197" r="8.5" fill="#fbf4f4" stroke="#e8d7d9"/>
+          <circle cx="85" cy="210" r="8.5" fill="#e9bfbf"/>
+          <circle cx="85" cy="204" r="3.2" fill="#cdb683"/>
+        </g>
+      </svg>
+    </div></div>
+  </div>
+
+  <div class="stagebar">
+    <button type="button" id="replay">Replay</button>
+    <a href="#programme">Programme &darr;</a>
+  </div>
+
+  <div class="curtain l" aria-hidden="true"></div>
+  <div class="curtain r" aria-hidden="true"></div>
+  <div class="valance" aria-hidden="true"></div>
+  <div class="cover" id="cover">
+    <p class="small">You are invited</p>
+    <p class="big">The Nikah of Ramisa Tabassum &amp; Ridwanul Islam Ayat</p>
+    <button type="button" class="open-btn" id="openBtn">Open the curtain</button>
+  </div>
+</section>
+
+<section class="sheet" id="programme">
+  <div class="sflora tr" data-flora aria-hidden="true"></div>
+  <div class="sflora bl" data-flora aria-hidden="true"></div>
+  <div class="sflora br" data-flora aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Programme</p>
+    <h2>The Nikah</h2>
+
+    <blockquote class="verse">
+      <p>Among His signs is that He created partners for you from among yourselves, so that you may find peace in one another, and He placed love and mercy between you.</p>
+      <cite>Qur’an 30:21</cite>
+    </blockquote>
+
+    <dl class="facts">
+      <div><dt>Date</dt><dd>Sunday, 20 December 2026</dd></div>
+      <div><dt>Time</dt><dd>7:00 PM</dd></div>
+      <div><dt>Venue</dt><dd>The Copper Chimney Restaurant, Bali Arcade, Chawkbazar</dd><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=The+Copper+Chimney+Restaurant+Bali+Arcade+Chawkbazar" target="_blank" rel="noopener">Open in Maps</a></div>
+    </dl>
+
+    <div class="closing">
+      <svg class="sw" viewBox="0 0 160 110" aria-hidden="true"><use href="#swan"/></svg>
+      <p>Grace us with your presence and keep the couple in your duas as they begin this blessed journey together.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var autoTimer=null, arriveTimer=null, replayTimer=null;
+
+  // Flowers: cream and peach roses, white jasmine, sage leaves, orange berries
+  var ROSE={c:'',p:'--r0:#efd0c4;--r1:#f6dcd2;--r2:#f9e6de;--r3:#fcefe9;--r4:#fff7f3;--rs:#d9ab9c'};
+  var GREENS=['#6f9a74','#82a888','#5d8866','#9bbba0'];
+  function leaf(cx,cy,len,ang,col){
+    var w=len*.5;
+    return '<use href="#leaf" x="'+(cx-w/2)+'" y="'+(cy-len/2)+'" width="'+w+'" height="'+len+'" transform="rotate('+ang+' '+cx+' '+cy+')" style="--leaf:'+col+'"/>';
+  }
+  function rose(cx,cy,d,rot,v){
+    return '<use href="#rose" x="'+(cx-d/2)+'" y="'+(cy-d/2)+'" width="'+d+'" height="'+d+'" transform="rotate('+rot+' '+cx+' '+cy+')" style="'+(ROSE[v]||'')+'"/>';
+  }
+  function jas(cx,cy,d,rot){
+    return '<use href="#jas" x="'+(cx-d/2)+'" y="'+(cy-d/2)+'" width="'+d+'" height="'+d+'" transform="rotate('+rot+' '+cx+' '+cy+')"/>';
+  }
+  function berry(cx,cy,r){return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#eab266"/>';}
+  function cluster(){
+    var s='',i,t,a,r,cx=238,cy=62;
+    for(i=0;i<11;i++){
+      t=140+i*17; a=t*Math.PI/180; r=(i%2?86:116);
+      s+=leaf(cx+Math.sin(a)*r, cy-Math.cos(a)*r, i%2?96:112, t, GREENS[i%4]);
+    }
+    s+=rose(236,62,120,8,'c')+rose(140,34,72,-24,'c')+rose(262,168,86,32,'p')+rose(168,132,64,50,'c');
+    s+=jas(112,96,38,0)+jas(208,206,36,20)+jas(288,118,34,40)+jas(150,196,30,10)+jas(90,40,28,18);
+    s+=berry(190,60,4)+berry(198,70,3.5)+berry(120,150,4)+berry(128,160,3.5)+berry(276,214,4)+berry(100,70,3.5);
+    return '<svg viewBox="0 0 300 300" aria-hidden="true" focusable="false">'+s+'</svg>';
+  }
+  var bunch=cluster();
+  var fl=document.querySelectorAll('[data-flora]');
+  for(var k=0;k<fl.length;k++){fl[k].innerHTML=bunch;}
+
+  // Stars
+  var sky=document.getElementById('stars');
+  for(var i=0;i<64;i++){
+    var s=document.createElement('i');
+    var z=1+Math.random()*2;
+    s.style.left=(Math.random()*100)+'%';
+    s.style.top=(Math.random()*100)+'%';
+    s.style.width=z+'px'; s.style.height=z+'px';
+    s.style.animationDelay=(Math.random()*4)+'s';
+    s.style.animationDuration=(2.5+Math.random()*3)+'s';
+    sky.appendChild(s);
+  }
+
+  function petals(){
+    if(reduce) return;
+    var box=document.getElementById('petals');
+    box.textContent='';
+    for(var i=0;i<18;i++){
+      var p=document.createElement('span');
+      p.className='petal';
+      p.style.left=(Math.random()*100)+'%';
+      var d=9+Math.random()*8;
+      p.style.animationDuration=d+'s';
+      p.style.animationDelay=(Math.random()*8)+'s';
+      var sc=.7+Math.random()*.7;
+      p.style.width=(11*sc)+'px'; p.style.height=(14*sc)+'px';
+      box.appendChild(p);
+    }
+  }
+
+  function open(){
+    if(stage.classList.contains('go')) return;
+    clearTimeout(autoTimer);
+    stage.classList.add('go');
+    arriveTimer=setTimeout(function(){
+      stage.classList.add('arrived');
+      petals();
+    }, reduce?0:7000);
+  }
+
+  document.getElementById('cover').addEventListener('click',open);
+  document.getElementById('openBtn').addEventListener('click',function(e){e.stopPropagation();open();});
+
+  document.getElementById('replay').addEventListener('click',function(){
+    clearTimeout(arriveTimer); clearTimeout(replayTimer);
+    stage.classList.remove('go','arrived');
+    document.getElementById('petals').textContent='';
+    replayTimer=setTimeout(open,2000);
+  });
+
+  if(reduce){
+    stage.classList.add('go','arrived');
+  }else{
+    autoTimer=setTimeout(open,4500);
+  }
+})();
+</script>
+
+</body>
+</html>
